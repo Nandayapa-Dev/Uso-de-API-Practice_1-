@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>¡Bienvenido a tu aplicación Flask!</h1>
+        <p>Esta es una aplicación básica de Flask que está funcionando correctamente.</p>
+        
+        <div class="features">
+            <h2>Características:</h2>
+            <ul>
+                <li>Servidor Flask configurado</li>
+                <li>Templates HTML</li>
+                <li>Archivos estáticos</li>
+                <li>API endpoints básicos</li>
+            </ul>
+        </div>
+        
+        <div class="api-test">
+            <h2>Prueba de API:</h2>
+            <button onclick="testAPI()">Probar API</button>
+            <div id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        async function testAPI() {
+            try {
+                const response = await fetch('/api/hello?name=David');
+                const data = await response.json();
+                document.getElementById('result').innerHTML = 
+                    `<p><strong>Respuesta de la API:</strong> ${data.message}</p>`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = 
+                    `<p><strong>Error:</strong> ${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
